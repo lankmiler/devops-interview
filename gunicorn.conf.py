@@ -6,3 +6,4 @@ keepalive = 2
 accesslog = "-"
 errorlog = "-"
 loglevel = "info"
+proc_name = "devops-interview-app"
