@@ -1,0 +1,44 @@
+name: Validate Kubernetes Manifests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'k8s/**'
+      - '.github/workflows/validate-k8s.yml'
+  pull_request:
+    paths:
+      - 'k8s/**'
+      - '.github/workflows/validate-k8s.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'latest'
+
+      - name: Validate Kubernetes manifests
+        run: |
+          if [ ! -d "k8s" ]; then
+            echo "Error: k8s directory not found"
+            exit 1
+          fi
+          
+          for file in k8s/*.yaml k8s/*.yml; do
+            if [ -f "$file" ]; then
+              echo "Validating $file..."
+              kubectl apply --dry-run=client -f "$file"
+              if [ $? -ne 0 ]; then
+                echo "Validation failed for $file"
+                exit 1
+              fi
+            fi
+          done
+          
+          echo "All Kubernetes manifests are valid!"
