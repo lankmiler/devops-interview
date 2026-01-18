@@ -13,8 +13,8 @@ You've been asked to troubleshoot a production application that was recently dep
 2. Fix each issue systematically
 3. Ensure the application starts successfully and responds to requests
 
-### Part 2: Kubernetes Deployment (5-10 minutes)
-4. Create Kubernetes manifests to deploy the application:
+### Part 2: Kubernetes Deployment (Bonus - 5-10 minutes)
+4. **BONUS TASK:** Create Kubernetes manifests to deploy the application:
    - Deployment manifest
    - Service manifest
    - Include proper resource limits, health checks, and environment variables
@@ -44,7 +44,7 @@ You've been asked to troubleshoot a production application that was recently dep
 - Follows Docker security best practices
 - Production-ready configuration
 
-### Part 2: Kubernetes
+### Part 2: Kubernetes (Bonus)
 - Deployment manifest created with proper configuration
 - Service manifest exposes the application correctly
 - Resource limits and requests defined
