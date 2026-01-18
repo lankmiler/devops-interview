@@ -18,8 +18,34 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install kubeconform
+        run: |
+          wget -q https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz
+          tar xf kubeconform-linux-amd64.tar.gz
+          sudo mv kubeconform /usr/local/bin/
+          chmod +x /usr/local/bin/kubeconform
+
       - name: Validate Kubernetes manifests
-        uses: instrumenta/kubeval-action@master
-        with:
-          files: k8s/*.yaml k8s/*.yml
-          strict: true
+        run: |
+          if [ ! -d "k8s" ]; then
+            echo "Error: k8s directory not found"
+            exit 1
+          fi
+          
+          if [ -z "$(ls -A k8s/*.yaml k8s/*.yml 2>/dev/null)" ]; then
+            echo "Warning: No YAML files found in k8s directory"
+            exit 0
+          fi
+          
+          for file in k8s/*.yaml k8s/*.yml; do
+            if [ -f "$file" ]; then
+              echo "Validating $file..."
+              kubeconform -strict -summary "$file"
+              if [ $? -ne 0 ]; then
+                echo "Validation failed for $file"
+                exit 1
+              fi
+            fi
+          done
+          
+          echo "All Kubernetes manifests are valid!"
