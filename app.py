@@ -12,7 +12,8 @@ from utils import get_version
 app = Flask(__name__)
 
 PORT = int(os.getenv('PORT', 8080))
-HOST = os.getenv('HOST', '0.0.0.0')
+HOST = os.getenv('HOST', '127.0.0.1')
+ENABLE_DEBUG = os.getenv('ENABLE_DEBUG', 'false')
 
 CONFIG_FILE = os.getenv('CONFIG_FILE', '/app/config.json')
 try:
@@ -41,8 +42,7 @@ logging.basicConfig(
     level=getattr(logging, LOG_LEVEL.upper()),
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(LOG_FILE),
-        logging.StreamHandler()
+        logging.FileHandler(LOG_FILE)
     ]
 )
 
@@ -64,4 +64,4 @@ def root():
     }), 200
 
 if __name__ == '__main__':
-    app.run(host=HOST, port=PORT, debug=False)
+    app.run(host=HOST, port=PORT, debug=ENABLE_DEBUG)
